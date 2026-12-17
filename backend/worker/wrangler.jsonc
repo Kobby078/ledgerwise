@@ -1,0 +1,20 @@
+{
+  "$schema": "https://developers.cloudflare.com/workers/wrangler/configuration/schema.json",
+  "name": "ledgerwise-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-17",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "vars": {
+    "APP_ENV": "optional-production-blueprint",
+    "ALLOWED_ORIGIN": "https://your-ledgerwise-site.pages.dev"
+  }
+  // Configure secrets via CLI (never commit secrets):
+  //   wrangler secret put DATABASE_URL          # Neon PostgreSQL pooled connection string
+  //   wrangler secret put SESSION_SIGNING_KEY   # 32+ byte random HMAC key
+  //   wrangler secret put PORTAL_SIGNING_KEY    # 32+ byte random HMAC key
+}
